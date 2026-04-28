@@ -61,3 +61,5 @@ Thumbs.db
 *.bin
 *.lock
 *.probe
+config.bat
+node_modules

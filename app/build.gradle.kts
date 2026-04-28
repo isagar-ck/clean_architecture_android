@@ -73,3 +73,7 @@ dependencies {
     // use for swipe refresh
     implementation(libs.androidx.swiperefreshlayout)
 }
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
