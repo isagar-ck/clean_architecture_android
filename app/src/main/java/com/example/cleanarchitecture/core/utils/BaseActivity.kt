@@ -1,4 +1,4 @@
-package com.example.cleanarchitecture
+package com.example.cleanarchitecture.core.utils
 
 import android.os.Bundle
 import android.view.View
@@ -31,6 +31,7 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     private fun setupWindowInsets(rootView: View) {
+        // Apply system bar padding once at the activity root so child layouts can stay edge-to-edge aware.
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)

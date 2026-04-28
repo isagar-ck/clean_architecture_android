@@ -1,14 +1,13 @@
-package com.example.cleanarchitecture
+package com.example.cleanarchitecture.presentation.ui.screens
 
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.example.cleanarchitecture.core.utils.BaseActivity
+import com.example.cleanarchitecture.presentation.ui.screens.UserAdapter
+import com.example.cleanarchitecture.presentation.viewmodel.UserViewModel
 import com.example.cleanarchitecture.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -42,6 +41,7 @@ class MainActivity : BaseActivity() {
 
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)
+                    // Trigger the next fetch once the user reaches the bottom of the current list.
                     if (!recyclerView.canScrollVertically(1)) {
                         viewModel.fetchUsers()
                     }
@@ -49,14 +49,13 @@ class MainActivity : BaseActivity() {
             })
 
             swipeContainerFeed.setOnRefreshListener {
+                // Refresh resets pagination in the ViewModel before requesting the first page again.
                 viewModel.fetchUsers(true)
             }
         }
     }
 
-    /**
-     * This function use for setup observer for get users list
-     * */
+    // Bind screen state to the ViewModel once and let LiveData drive future UI updates.
     fun setUpObserve() {
         with(viewModel) {
             fetchUsers()

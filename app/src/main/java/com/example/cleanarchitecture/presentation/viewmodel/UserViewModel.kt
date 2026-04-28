@@ -1,13 +1,14 @@
-package com.example.cleanarchitecture
+package com.example.cleanarchitecture.presentation.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.cleanarchitecture.domain.model.User
+import com.example.cleanarchitecture.domain.usecase.GetUsersUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.launch
-import kotlin.collections.ArrayList
 
 @HiltViewModel
 class UserViewModel @Inject constructor(
@@ -35,9 +36,11 @@ class UserViewModel @Inject constructor(
                 if (isRefresh) {
                     _users.postValue(result)
                 } else {
+                    // Append newly fetched users so the list keeps growing during infinite scroll.
                     val updated = (_users.value ?: ArrayList()) + result
                     _users.postValue(ArrayList(updated))
                 }
+                // Advance only after a successful response so retries request the same page.
                 currentPage++
             } catch (e: Exception) {
                 _error.postValue(e.message ?: "Unknown error")
